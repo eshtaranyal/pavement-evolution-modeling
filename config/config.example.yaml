@@ -1,0 +1,92 @@
+# ============================================================
+# Example configuration file for pavement evolution modeling
+# This file is a TEMPLATE.
+# Copy to `config.yaml` and adapt paths locally.
+# Do NOT commit real data paths or credentials.
+# ============================================================
+
+project:
+  name: pavement-evolution-modeling
+  description: >
+    Reproducible workflow for asphalt pavement (AF) evolution modeling,
+    maintenance mapping, discrepancy screening, campaign shift detection,
+    and treatment reset signature analysis.
+
+paths:
+  data_root: /path/to/local/data            # e.g. C:/PMS/private_data/
+  output_root: /path/to/output/directory    # e.g. C:/PMS/outputs/
+
+inputs:
+  panel_file: panel.csv                     # time-series pavement condition data
+  maintenance_file: maintenance.csv         # maintenance and rehabilitation records
+  traffic_file: traffic.csv                 # traffic and growth data
+
+scope:
+  structure_types:
+    - AF                                    # asphalt pavements only
+
+traffic:
+  use_cumulative_trucks: true
+  annual_growth_rate_default: null          # set if not provided per section
+
+indicators:
+  skid_resistance:
+    variable: DWC
+    maintenance_threshold: 0.39
+    intervention_threshold: 0.35
+
+  rutting:
+    variable: SD
+    maintenance_threshold_mm: 10.7
+    intervention_threshold_mm: 16.0
+
+  flatness:
+    variables:
+      VC2_5:
+        A: 0.8
+        maintenance_threshold: 50
+        intervention_threshold: 75
+      VC10:
+        A: 0.4
+        maintenance_threshold: 100
+        intervention_threshold: 150
+      VC40:
+        A: 0.2
+        maintenance_threshold: 200
+        intervention_threshold: 300
+
+  cracking:
+    variable: cracked_surface_pct
+    A_AF: 20
+    maintenance_threshold_pct: 8.9
+    intervention_threshold_pct: 20.0
+
+global_condition:
+  weighting_factor_p: 0.10
+  components:
+    - skid_resistance
+    - rutting
+    - flatness
+    - cracking
+
+maintenance:
+  code_dictionary: dictionaries/maintenance_codes_af.csv
+  reset_codes:
+    full_structure:
+      - AAI20
+      - AAI50
+    surface_only:
+      - AAO01
+      - AAI04
+      - AAI12
+      - AAO04
+      - AAO10
+
+quality_control:
+  flag_negative_deterioration: true
+  max_improvement_without_treatment: 5.0
+
+campaign_shift_detection:
+  enabled: true
+  min_sections_per_year: 50
+  max_yearly_jump_index: 20
