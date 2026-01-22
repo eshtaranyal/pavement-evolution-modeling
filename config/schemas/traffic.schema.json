@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Traffic Schema",
+  "type": "object",
+  "required": ["section_id"],
+  "properties": {
+    "section_id": { "type": "string" },
+
+    "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+
+    "aadt": { "type": "number", "minimum": 0 },
+    "annual_traffic": { "type": "number", "minimum": 0 },
+
+    "truck_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+    "growth_rate_pct": { "type": "number" },
+    "growth_rate": { "type": "number" },
+
+    "annual_trucks": { "type": "number", "minimum": 0 },
+    "cumulative_trucks": { "type": "number", "minimum": 0 }
+  },
+  "additionalProperties": true
+}

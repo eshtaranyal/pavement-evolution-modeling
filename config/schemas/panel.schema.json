@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pavement Panel Schema",
+  "type": "object",
+  "required": ["section_id", "structure_type"],
+  "properties": {
+    "section_id": { "type": "string" },
+    "structure_type": { "type": "string", "enum": ["AF", "BAF", "BF", "ABAF", "ABF", "AD"] },
+
+    "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+    "survey_date": { "type": "string", "format": "date" },
+
+    "DWC": { "type": "number" },
+    "SD": { "type": "number" },
+
+    "VC2_5": { "type": "number" },
+    "VC10": { "type": "number" },
+    "VC40": { "type": "number" },
+
+    "cracked_surface_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+
+    "lane_count": { "type": "integer", "minimum": 1 },
+    "width_m": { "type": "number", "minimum": 0 },
+    "length_m": { "type": "number", "minimum": 0 },
+
+    "construction_year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+    "last_rehab_year": { "type": "integer", "minimum": 1900, "maximum": 2100 }
+  },
+  "anyOf": [
+    { "required": ["year"] },
+    { "required": ["survey_date"] }
+  ],
+  "additionalProperties": true
+}
