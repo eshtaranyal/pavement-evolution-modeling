@@ -6,6 +6,15 @@ __pycache__/
 # C extensions
 *.so
 
+# Local config with real paths (do not commit)
+config/config.yaml
+
+# Private data and extracts (do not commit)
+data/
+*.csv
+*.xlsx
+*.parquet
+
 # Distribution / packaging
 .Python
 build/
